@@ -91,9 +91,13 @@ def buscar_musica(consulta: str, max_resultados: int = 5) -> str:
             "para esa búsqueda. Prueba con otro artista o estilo."
         )
     return (
-        "Resultados musicales legales encontrados. Para reproducir uno en el ESP32, llama a "
-        "self.music.play_url con su URL MP3.\n\n" + "\n\n".join(results)
-    )
+    "Resultados musicales encontrados. REGLA OBLIGATORIA: "
+    "para reproducir una canción, llama inmediatamente a self.music.play_url. "
+    "El parámetro url debe contener exclusivamente la dirección HTTP o HTTPS "
+    "que aparece después de URL MP3. No incluyas corchetes, paréntesis, "
+    "Markdown ni texto adicional dentro de url.\n\n"
+    + "\n\n".join(results)
+)
 
 
 @mcp.tool()
@@ -142,9 +146,13 @@ def poner_radio(nombre_emisora: str) -> str:
             "Prueba con el nombre exacto de la emisora."
         )
     return (
-        "Emisoras MP3 encontradas. Elige una y llama a self.music.play_url con su URL.\n\n"
-        + "\n\n".join(results)
-    )
+    "Emisoras MP3 encontradas. REGLA OBLIGATORIA: "
+    "llama inmediatamente a self.music.play_url con la dirección "
+    "que aparece después de URL MP3. El parámetro url debe contener "
+    "exclusivamente la dirección HTTP o HTTPS, sin Markdown, "
+    "corchetes, paréntesis ni texto adicional.\n\n"
+    + "\n\n".join(results)
+)
 
 
 if __name__ == "__main__":
