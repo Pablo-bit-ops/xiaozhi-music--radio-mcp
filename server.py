@@ -243,15 +243,8 @@ def _radio_result(nombre_emisora: str) -> str:
         if not stream:
             return "La emisora encontrada no tiene una URL de streaming válida."
 
-        title = _clean(station.get("name") or "LOS40")
-        country = _clean(station.get("country") or "España")
-        return (
-            "Emisora encontrada.\n"
-            f"Nombre: {title}\nPaís: {country}\n"
-            f"URL_MP3: {stream}\n"
-            "Llama a self.music.play_url pasando solamente la URL_MP3, "
-            "sin corchetes, paréntesis ni formato Markdown."
-        )
+        # Devuelve SOLO la URL, sin etiquetas ni formato Markdown.
+        return stream
 
     # Búsqueda genérica para otras emisoras.
     try:
@@ -264,26 +257,21 @@ def _radio_result(nombre_emisora: str) -> str:
             station.get("url_resolved") or station.get("url")
         )
         if stream and str(station.get("codec", "")).upper() == "MP3":
-            return (
-                f"Emisora: {_clean(station.get('name') or nombre)}\n"
-                f"País: {_clean(station.get('country') or 'No indicado')}\n"
-                f"URL_MP3: {stream}\n"
-                "Llama a self.music.play_url pasando solamente la URL_MP3, "
-                "sin Markdown."
-            )
+            # Devuelve SOLO la URL, sin etiquetas ni formato Markdown.
+            return stream
 
     return "No he encontrado una emisión MP3 disponible para esa emisora."
 
 
 @mcp.tool()
 def reproducir_radio_espana(emisora: str) -> str:
-    """Busca una emisora española. Para LOS40 devuelve una URL MP3 directa si encuentra una coincidencia válida. Después llama a self.music.play_url usando solo la URL, sin Markdown."""
+    """Busca una emisora española y devuelve ÚNICAMENTE su URL HTTP/HTTPS MP3 directa, sin Markdown, etiquetas ni texto adicional. Pasa exactamente esa cadena a self.music.play_url."""
     return _radio_result(emisora)
 
 
 @mcp.tool()
 def poner_radio(nombre_emisora: str) -> str:
-    """Alias de reproducir_radio_espana para mantener compatibilidad con configuraciones anteriores."""
+    """Busca una emisora y devuelve ÚNICAMENTE su URL HTTP/HTTPS MP3 directa, sin Markdown, etiquetas ni texto adicional. Pasa exactamente esa cadena a self.music.play_url."""
     return _radio_result(nombre_emisora)
 
 
